@@ -1,21 +1,19 @@
 {
-  "generated_at_utc": "2026-12-04T02:26:10.315463+00:00",
-  "through_requested_utc_day": "2026-12-03",
+  "generated_at_utc": "2026-12-05T09:39:37.232057+00:00",
+  "through_requested_utc_day": "2026-12-04",
   "timestamp_unit": "milliseconds (Binance outputs); source-native seconds in Bitstamp rows",
   "files": [
     {
       "file": "ADAUSDT_1m_spot.csv.gz",
       "source": "Binance spot daily archives",
-      "rows": 210240,
+      "rows": 213120,
       "first_timestamp_ms": 1783641600000,
       "first_utc": "2026-07-10T00:00:00.000Z",
-      "last_timestamp_ms": 1796255940000,
-      "last_utc": "2026-12-02T23:59:00.000Z",
-      "sha256": "1f482a2f18fb81560ba96c62a0f301ac3e673d4d8c622158565e2304c5114a3f",
-      "bytes": 2461761,
-      "recent_archives_not_yet_published": [
-        "2026-12-03"
-      ],
+      "last_timestamp_ms": 1796428740000,
+      "last_utc": "2026-12-04T23:59:00.000Z",
+      "sha256": "823109bcc83562143582efb3ee5cbb8e286b55c7ca44d607fc420558d3eaf536",
+      "bytes": 2498067,
+      "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
         "missing_minutes": 0,
@@ -23,21 +21,19 @@
       },
       "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "BNBUSDT_1m_spot.csv.gz",
       "source": "Binance spot daily archives",
-      "rows": 210240,
+      "rows": 213120,
       "first_timestamp_ms": 1783641600000,
       "first_utc": "2026-07-10T00:00:00.000Z",
-      "last_timestamp_ms": 1796255940000,
-      "last_utc": "2026-12-02T23:59:00.000Z",
-      "sha256": "3056063abdba5a42f3811e3574ca585f33e157c1236d9bb924a4ab3397ff15e1",
-      "bytes": 3158298,
-      "recent_archives_not_yet_published": [
-        "2026-12-03"
-      ],
+      "last_timestamp_ms": 1796428740000,
+      "last_utc": "2026-12-04T23:59:00.000Z",
+      "sha256": "5a6e25c3f04bc2dc4e682bc4e8c0a3540f054bf3e0534cb9a40d300a47084edb",
+      "bytes": 3207055,
+      "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
         "missing_minutes": 0,
@@ -45,21 +41,19 @@
       },
       "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "BTCUSDT_SPOT_1m.csv.gz",
       "source": "Binance spot daily archives",
-      "rows": 172800,
+      "rows": 175680,
       "first_timestamp_ms": 1785888000000,
       "first_utc": "2026-08-05T00:00:00.000Z",
-      "last_timestamp_ms": 1796255940000,
-      "last_utc": "2026-12-02T23:59:00.000Z",
-      "sha256": "b9436ad4450c6f51efae756b59664caa087422a4eae2fc325c36c103d05db210",
-      "bytes": 9537680,
-      "recent_archives_not_yet_published": [
-        "2026-12-03"
-      ],
+      "last_timestamp_ms": 1796428740000,
+      "last_utc": "2026-12-04T23:59:00.000Z",
+      "sha256": "9dca1b39f5b99507462a629cd89daa7a7b859295336cbd6919f15f0265b63844",
+      "bytes": 9713335,
+      "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
         "missing_minutes": 0,
@@ -67,7 +61,7 @@
       },
       "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "BTCUSDT_USDM_PERP_1m.csv.gz",
@@ -85,22 +79,22 @@
         "missing_minutes": 0,
         "intervals": []
       },
-      "previous_manifest_generated_at_utc": "2026-12-02T23:13:55.532488+00:00",
+      "previous_manifest_generated_at_utc": "2026-12-04T02:26:10.315463+00:00",
       "update_status": "error_preserved",
       "error": "HTTPError: HTTP Error 451: ",
       "required_crypto": true,
-      "lag_days_against_requested_day": 2
+      "lag_days_against_requested_day": 3
     },
     {
       "file": "BTCUSD_BITSTAMP_1m_latest.csv.gz",
       "source": "ff137 Bitstamp BTCUSD latest overlap",
-      "rows": 1002139,
+      "rows": 1003964,
       "first_timestamp_ms": 1736208060000,
       "first_utc": "2025-01-07T00:01:00.000Z",
-      "last_timestamp_ms": 1796336340000,
-      "last_utc": "2026-12-03T22:19:00.000Z",
-      "sha256": "ac2736a0695b1f6e4f5cd778292c689acd98da5d07f6a2730e49e7b3b34581eb",
-      "bytes": 16968873,
+      "last_timestamp_ms": 1796445840000,
+      "last_utc": "2026-12-05T04:44:00.000Z",
+      "sha256": "a484944c76b293342d230fd70e8c5a02786cbbd6aefa12d302fddc712631db22",
+      "bytes": 17010678,
       "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
@@ -111,7 +105,7 @@
         {
           "file": "BTCUSD_BITSTAMP_1m_latest.parts/part_000.bin",
           "bytes": 700000,
-          "sha256": "9a6b2d43cda457924915e506da8030a08264957bf5c3032899d87e972eff6ffc"
+          "sha256": "4feebadf24a2b5c0c33a6ad327a6eccf8c3907315559d5744eda63817092fce5"
         },
         {
           "file": "BTCUSD_BITSTAMP_1m_latest.parts/part_001.bin",
@@ -230,8 +224,8 @@
         },
         {
           "file": "BTCUSD_BITSTAMP_1m_latest.parts/part_024.bin",
-          "bytes": 168873,
-          "sha256": "4d03534d1ae9287261f507206b617f3089402923beec9aa718d3511688716a77"
+          "bytes": 210678,
+          "sha256": "d2d9d87b742e0c3034ee17e3069a5c05b0342fa1761aef313c95af31258f45bb"
         }
       ],
       "update_status": "updated",
@@ -241,16 +235,14 @@
     {
       "file": "DOGEUSDT_1m_spot.csv.gz",
       "source": "Binance spot daily archives",
-      "rows": 210240,
+      "rows": 213120,
       "first_timestamp_ms": 1783641600000,
       "first_utc": "2026-07-10T00:00:00.000Z",
-      "last_timestamp_ms": 1796255940000,
-      "last_utc": "2026-12-02T23:59:00.000Z",
-      "sha256": "fdebf6172a3b9454058723a2439262d93a2325a71b259b9795b874252c225205",
-      "bytes": 2816063,
-      "recent_archives_not_yet_published": [
-        "2026-12-03"
-      ],
+      "last_timestamp_ms": 1796428740000,
+      "last_utc": "2026-12-04T23:59:00.000Z",
+      "sha256": "4b4a437d994222495b4dcc8fe0c0fa9b2e359b86f02a89100f1ccf2b0ef5e909",
+      "bytes": 2858386,
+      "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
         "missing_minutes": 0,
@@ -258,21 +250,19 @@
       },
       "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "ETHUSDT_1m_spot.csv.gz",
       "source": "Binance spot daily archives",
-      "rows": 210240,
+      "rows": 213120,
       "first_timestamp_ms": 1783641600000,
       "first_utc": "2026-07-10T00:00:00.000Z",
-      "last_timestamp_ms": 1796255940000,
-      "last_utc": "2026-12-02T23:59:00.000Z",
-      "sha256": "bd13a7832b3a25ab05f36a5fac651df741ccea6c6fc2514165bac4ed12dcafc5",
-      "bytes": 3616192,
-      "recent_archives_not_yet_published": [
-        "2026-12-03"
-      ],
+      "last_timestamp_ms": 1796428740000,
+      "last_utc": "2026-12-04T23:59:00.000Z",
+      "sha256": "0e869c12a76989526031794e7411e8efdbba0120d67e3f22c6cb7585a94c830e",
+      "bytes": 3671062,
+      "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
         "missing_minutes": 0,
@@ -280,21 +270,19 @@
       },
       "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "LTCUSDT_1m_spot.csv.gz",
       "source": "Binance spot daily archives",
-      "rows": 210240,
+      "rows": 213120,
       "first_timestamp_ms": 1783641600000,
       "first_utc": "2026-07-10T00:00:00.000Z",
-      "last_timestamp_ms": 1796255940000,
-      "last_utc": "2026-12-02T23:59:00.000Z",
-      "sha256": "bf6036bcea3b274749c4add5710ead579a8455869af97b017a04fd5e4dd030e9",
-      "bytes": 2741786,
-      "recent_archives_not_yet_published": [
-        "2026-12-03"
-      ],
+      "last_timestamp_ms": 1796428740000,
+      "last_utc": "2026-12-04T23:59:00.000Z",
+      "sha256": "deb73fae783f2d40302f4b5af5d6d91c631597a6e40ace1198846642fa45db51",
+      "bytes": 2782894,
+      "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
         "missing_minutes": 0,
@@ -302,21 +290,19 @@
       },
       "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "SOLUSDT_1m_spot.csv.gz",
       "source": "Binance spot daily archives",
-      "rows": 210240,
+      "rows": 213120,
       "first_timestamp_ms": 1783641600000,
       "first_utc": "2026-07-10T00:00:00.000Z",
-      "last_timestamp_ms": 1796255940000,
-      "last_utc": "2026-12-02T23:59:00.000Z",
-      "sha256": "98963499425f630320576429a4aaca538de4c77fd976654e4db2d1a6f1d182fd",
-      "bytes": 3029800,
-      "recent_archives_not_yet_published": [
-        "2026-12-03"
-      ],
+      "last_timestamp_ms": 1796428740000,
+      "last_utc": "2026-12-04T23:59:00.000Z",
+      "sha256": "2cb9ca7187f87dcddcd8daa1d0e4d89338be18e684bc3aea2f7047d60d64e9d8",
+      "bytes": 3076106,
+      "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
         "missing_minutes": 0,
@@ -324,7 +310,7 @@
       },
       "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "SPYUSDT_BINANCE_USDM_PERP_1m.csv.gz",
@@ -342,11 +328,11 @@
         "missing_minutes": 0,
         "intervals": []
       },
-      "previous_manifest_generated_at_utc": "2026-12-02T23:13:55.532488+00:00",
+      "previous_manifest_generated_at_utc": "2026-12-04T02:26:10.315463+00:00",
       "update_status": "error_preserved",
       "error": "HTTPError: HTTP Error 451: ",
       "required_crypto": false,
-      "lag_days_against_requested_day": 2
+      "lag_days_against_requested_day": 3
     },
     {
       "file": "XAUUSDT_BINANCE_USDM_PERP_1m.csv.gz",
@@ -364,25 +350,23 @@
         "missing_minutes": 0,
         "intervals": []
       },
-      "previous_manifest_generated_at_utc": "2026-12-02T23:13:55.532488+00:00",
+      "previous_manifest_generated_at_utc": "2026-12-04T02:26:10.315463+00:00",
       "update_status": "error_preserved",
       "error": "HTTPError: HTTP Error 451: ",
       "required_crypto": false,
-      "lag_days_against_requested_day": 2
+      "lag_days_against_requested_day": 3
     },
     {
       "file": "XRPUSDT_1m_spot.csv.gz",
       "source": "Binance spot daily archives",
-      "rows": 210240,
+      "rows": 213120,
       "first_timestamp_ms": 1783641600000,
       "first_utc": "2026-07-10T00:00:00.000Z",
-      "last_timestamp_ms": 1796255940000,
-      "last_utc": "2026-12-02T23:59:00.000Z",
-      "sha256": "12ee5a2dac93279bc0545feacd08ee53d92d53e89fbb4739d334ce2fb6ba6d3b",
-      "bytes": 2914897,
-      "recent_archives_not_yet_published": [
-        "2026-12-03"
-      ],
+      "last_timestamp_ms": 1796428740000,
+      "last_utc": "2026-12-04T23:59:00.000Z",
+      "sha256": "3700ed0e10caa8cae65f9bc48295233f11cb46eeb61b56072d79b7859685910f",
+      "bytes": 2959280,
+      "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
         "missing_minutes": 0,
@@ -390,7 +374,7 @@
       },
       "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     }
   ],
   "errors": [
@@ -398,76 +382,36 @@
       "file": "BTCUSDT_USDM_PERP_1m.csv.gz",
       "required_crypto": true,
       "error": "HTTPError: HTTP Error 451: ",
-      "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&startTime=1796256000000&endTime=1796342399999&limit=1000"
+      "url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&startTime=1796342400000&endTime=1796428799999&limit=1000"
     },
     {
       "file": "XAUUSDT_BINANCE_USDM_PERP_1m.csv.gz",
       "required_crypto": false,
       "error": "HTTPError: HTTP Error 451: ",
-      "url": "https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=1m&startTime=1796256000000&endTime=1796342399999&limit=1000"
+      "url": "https://fapi.binance.com/fapi/v1/klines?symbol=XAUUSDT&interval=1m&startTime=1796342400000&endTime=1796428799999&limit=1000"
     },
     {
       "file": "SPYUSDT_BINANCE_USDM_PERP_1m.csv.gz",
       "required_crypto": false,
       "error": "HTTPError: HTTP Error 451: ",
-      "url": "https://fapi.binance.com/fapi/v1/klines?symbol=SPYUSDT&interval=1m&startTime=1796256000000&endTime=1796342399999&limit=1000"
+      "url": "https://fapi.binance.com/fapi/v1/klines?symbol=SPYUSDT&interval=1m&startTime=1796342400000&endTime=1796428799999&limit=1000"
     }
   ],
   "warnings": [
     {
-      "file": "ADAUSDT_1m_spot.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
-      "file": "BNBUSDT_1m_spot.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
-      "file": "DOGEUSDT_1m_spot.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
-      "file": "ETHUSDT_1m_spot.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
-      "file": "LTCUSDT_1m_spot.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
-      "file": "SOLUSDT_1m_spot.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
-      "file": "XRPUSDT_1m_spot.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
-      "file": "BTCUSDT_SPOT_1m.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
       "file": "BTCUSDT_USDM_PERP_1m.csv.gz",
       "kind": "source_lag",
-      "lag_days": 2
+      "lag_days": 3
     },
     {
       "file": "XAUUSDT_BINANCE_USDM_PERP_1m.csv.gz",
       "kind": "source_lag",
-      "lag_days": 2
+      "lag_days": 3
     },
     {
       "file": "SPYUSDT_BINANCE_USDM_PERP_1m.csv.gz",
       "kind": "source_lag",
-      "lag_days": 2
+      "lag_days": 3
     }
   ],
   "archive_fallbacks": [
