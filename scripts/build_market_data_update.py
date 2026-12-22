@@ -227,8 +227,11 @@ def read_archive(market: str, symbol: str, day: date) -> list[list[str]]:
                                               "minute_rows": len(rest_rows), "responses": responses})
                     return rest_rows
                 except urllib.error.HTTPError as rest_error:
-                    if rest_error.code != 404:
+                    if rest_error.code not in (404, 451):
                         raise
+                    # The public archive can arrive later than the scheduled run.
+                    # A region-restricted REST fallback must not discard other days.
+                    # download_days still rejects any missing day inside the range.
                     raise daily_error from rest_error
             raise daily_error
         ARCHIVE_FALLBACKS.append({"market": market, "symbol": symbol,

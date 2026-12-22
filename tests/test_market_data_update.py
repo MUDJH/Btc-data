@@ -89,6 +89,17 @@ class UpdateRecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "inside the requested interval"):
                 updater.download_days("spot", "BTCUSDT", date(2026, 11, 1), date(2026, 11, 3))
 
+    def test_restricted_rest_defers_only_unpublished_trailing_day(self):
+        day = date(2026, 12, 21)
+        denied = urllib.error.HTTPError("rest", 451, "Unavailable", {}, None)
+        with patch.object(updater, "request_bytes", side_effect=missing("daily")), patch.object(updater, "read_month_archive", return_value=[]), patch.object(updater, "read_rest_day", side_effect=denied):
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                updater.read_archive("um", "BTCUSDT", day)
+            self.assertEqual(caught.exception.code, 404)
+            rows, skipped = updater.download_days("um", "BTCUSDT", day, day)
+            self.assertEqual(rows, [])
+            self.assertEqual(skipped, [day.isoformat()])
+
     def test_crypto_continuity_rejects_holes(self):
         with self.assertRaisesRegex(RuntimeError, "no candles synthesized"):
             updater.require_continuous({0: ["0"], 120_000: ["120000"]}, "BTC.csv.gz")
