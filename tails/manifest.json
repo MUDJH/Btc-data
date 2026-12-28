@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T15:07:12.772402+00:00",
+  "generated_at_utc": "2026-12-28T15:13:29Z",
   "through_requested_utc_day": "2026-12-27",
   "timestamp_unit": "milliseconds (Binance, Bybit and OKX outputs); source-native seconds in Bitstamp rows",
   "files": [
@@ -69,9 +69,27 @@
     },
     {
       "file": "BTCUSDT_BYBIT_LINEAR_PERP_1m.csv.gz",
-      "update_status": "error_no_file",
-      "error": "HTTPError: HTTP Error 403: Forbidden",
-      "required_crypto": true
+      "source": "bybit official linear BTC perpetual 1m",
+      "rows": 20160,
+      "first_timestamp_ms": 1797206400000,
+      "first_utc": "2026-12-14T00:00:00.000Z",
+      "last_timestamp_ms": 1798415940000,
+      "last_utc": "2026-12-27T23:59:00.000Z",
+      "sha256": "d706549d2d7fac40db1bdae6ddf05f8629d3f39c7ec726bcf88646495b25c0dd",
+      "bytes": 706935,
+      "recent_archives_not_yet_published": [],
+      "continuity": {
+        "non_1m_transitions": 0,
+        "missing_minutes": 0,
+        "intervals": []
+      },
+      "symbol": "BTCUSDT",
+      "volume_base": "BTC",
+      "quote_volume": "USDT",
+      "timezone": "UTC",
+      "update_status": "updated",
+      "required_crypto": true,
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "BTCUSDT_SPOT_1m.csv.gz",
@@ -406,14 +424,7 @@
       "lag_days_against_requested_day": 0
     }
   ],
-  "errors": [
-    {
-      "file": "BTCUSDT_BYBIT_LINEAR_PERP_1m.csv.gz",
-      "required_crypto": true,
-      "error": "HTTPError: HTTP Error 403: Forbidden",
-      "url": "https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=1&limit=1000&end=1798415999999"
-    }
-  ],
+  "errors": [],
   "warnings": [],
   "archive_fallbacks": [
     {
@@ -477,6 +488,6 @@
       "csv_sha256": "a9c6a330bce4ed2c1b669ea4443a7d40e412578ddc999513c94c103a6b52f86b"
     }
   ],
-  "health": "degraded",
-  "required_crypto_failed": true
+  "health": "ok",
+  "required_crypto_failed": false
 }
