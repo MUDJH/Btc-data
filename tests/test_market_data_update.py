@@ -34,6 +34,19 @@ def archive(rows):
 
 
 class UpdateRecoveryTests(unittest.TestCase):
+    def test_linear_perp_units_and_closed_minutes(self):
+        row = ["60000", "10", "11", "9", "10", "200", "2", "20", "1"]
+        payload = {"code": "0", "data": [row]}
+        self.assertEqual(updater.parse("okx", payload, 120000, 1)[0][5:], ["2", "20"])
+        row[-1] = "0"
+        with self.assertRaises(ValueError):
+            updater.parse("okx", payload, 120000, 1)
+        bybit = {"retCode": 0, "result": {"symbol": "BTCUSDT", "category": "linear",
+                                       "list": [row[:5] + ["2", "20"]]}}
+        self.assertEqual(updater.parse("bybit", bybit, 120000, 1)[0][5:], ["2", "20"])
+        with self.assertRaises(ValueError):
+            updater.parse("bybit", bybit, 180000, 1)
+
     def setUp(self):
         updater.read_month_archive.cache_clear()
         updater.ARCHIVE_FALLBACKS.clear()
@@ -208,7 +221,7 @@ class UpdateRecoveryTests(unittest.TestCase):
                     raise RuntimeError("daily and monthly unavailable")
                 return success(f"{symbol}_1m_spot.csv.gz")
 
-            with patch.object(updater, "ROOT", root), patch.object(updater, "TAILS", tails), patch.object(updater, "SPOT_SYMBOLS", {"ADAUSDT": end}), patch.object(updater, "BTC_CONFIGS", {}), patch.object(updater, "USDM_TAILS", {"XAU.csv.gz": ("XAUUSDT", end)}), patch.object(updater, "build_alt", side_effect=alt), patch.object(updater, "build_usdm_tail", side_effect=RuntimeError("optional archive missing")), patch.object(updater, "build_bitstamp", side_effect=lambda: success("BTCUSD_BITSTAMP_1m_latest.csv.gz")), contextlib.redirect_stdout(io.StringIO()):
+            with patch.object(updater, "ROOT", root), patch.object(updater, "TAILS", tails), patch.object(updater, "NAMES", {}), patch.object(updater, "SPOT_SYMBOLS", {"ADAUSDT": end}), patch.object(updater, "BTC_CONFIGS", {}), patch.object(updater, "USDM_TAILS", {"XAU.csv.gz": ("XAUUSDT", end)}), patch.object(updater, "build_alt", side_effect=alt), patch.object(updater, "build_usdm_tail", side_effect=RuntimeError("optional archive missing")), patch.object(updater, "build_bitstamp", side_effect=lambda: success("BTCUSD_BITSTAMP_1m_latest.csv.gz")), contextlib.redirect_stdout(io.StringIO()):
                 updater.main()
             result = json.loads((tails / "manifest.json").read_text())
             self.assertEqual(result["required_crypto_failed"], required_failure)

@@ -499,6 +499,90 @@ def run_isolated(filename: str, builder) -> dict:
         return result
 
 
+MINUTE = 60000
+NAMES = {"bybit": "BTCUSDT_BYBIT_LINEAR_PERP_1m.csv.gz",
+         "okx": "BTC-USDT-SWAP_OKX_PERP_1m.csv.gz"}
+HEADER = ["open_time_ms", "open_time_utc", "open", "high", "low", "close",
+          "volume_base", "close_time_ms", "close_time_utc", "quote_volume"]
+
+def url(market, stop, count):
+    if market == "bybit":
+        return ("https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT"
+                f"&interval=1&limit={count}&end={stop-1}")
+    return ("https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT-SWAP"
+            f"&bar=1m&limit={count}&after={stop}")
+
+def parse(market, payload, stop, count):
+    if market == "bybit":
+        data = payload["result"]
+        if payload["retCode"] != 0 or data["symbol"] != "BTCUSDT" or data["category"] != "linear":
+            raise ValueError("Unexpected Bybit contract or response")
+        rows = data["list"]
+    else:
+        if payload["code"] != "0":
+            raise ValueError("OKX error")
+        rows = payload["data"]
+    if len(rows) != count:
+        raise ValueError(f"{market} {stop}: expected {count}, got {len(rows)}")
+    result = []
+    for i, row in enumerate(reversed(rows)):
+        stamp = stop - (count - i) * MINUTE
+        if int(row[0]) != stamp or stamp % MINUTE:
+            raise ValueError(f"{market}: unexpected timestamp {row[0]} vs {stamp}")
+        if market == "okx":
+            if len(row) != 9 or row[8] != "1":
+                raise ValueError("Unconfirmed OKX candle")
+            row = row[:5] + row[6:8]
+        if len(row) != 7:
+            raise ValueError("Unexpected candle schema")
+        o, h, l, c, v, q = map(Decimal, row[1:])
+        if not all(n.is_finite() for n in (o,h,l,c,v,q)) or min(o,h,l,c) <= 0 or min(v,q) < 0 or h < max(o,c) or l > min(o,c):
+            raise ValueError(f"{market}: invalid OHLCV at {stamp}")
+        result.append(row)
+    return result
+
+def fetch(market, stop, count):
+    address = url(market, stop, count)
+    for attempt in range(5):
+        try:
+            request = urllib.request.Request(address, headers={"User-Agent": "BTR-data-updater/1.0"})
+            with urllib.request.urlopen(request, timeout=35) as response:
+                return parse(market, json.load(response), stop, count)
+        except (OSError, ValueError, KeyError) as exc:
+            if attempt == 4:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def build_linear_perp(market, end):
+    path = TAILS / NAMES[market]
+    header, merged = load_existing(path)
+    if header and header != HEADER:
+        raise ValueError(f"Unexpected header for {path.name}")
+    stop = int(datetime.combine(end + timedelta(days=1), datetime.min.time(), UTC).timestamp() * 1000)
+    start = max(merged) if merged else stop - 14 * 86400000
+    if start >= stop or start % MINUTE:
+        raise ValueError(f"Unexpected last minute for {path.name}")
+    limit = 1000 if market == "bybit" else 300
+    cursor = stop
+    while cursor > start:
+        count = min(limit, (cursor - start) // MINUTE)
+        for row in fetch(market, cursor, count):
+            stamp = int(row[0])
+            close = stamp + MINUTE - 1
+            merged[stamp] = [row[0], iso_ms(stamp), *row[1:6], str(close), iso_ms(close), row[6]]
+        cursor -= count * MINUTE
+        time.sleep(0.15)
+    require_continuous(merged, path.name)
+    if max(merged) != stop - MINUTE:
+        raise ValueError(f"Incomplete tail for {path.name}")
+    write_gzip(path, HEADER, merged)
+    entry = manifest_entry(path, merged, f"{market} official linear BTC perpetual 1m", [])
+    entry.update(symbol="BTCUSDT" if market == "bybit" else "BTC-USDT-SWAP",
+                 volume_base="BTC", quote_volume="USDT", timezone="UTC")
+    return entry
+
+
 def main() -> None:
     end = datetime.now(UTC).date() - timedelta(days=1)
     previous_manifest = TAILS / "manifest.json"
@@ -510,7 +594,7 @@ def main() -> None:
     manifest = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
         "through_requested_utc_day": end.isoformat(),
-        "timestamp_unit": "milliseconds (Binance outputs); source-native seconds in Bitstamp rows",
+        "timestamp_unit": "milliseconds (Binance, Bybit and OKX outputs); source-native seconds in Bitstamp rows",
         "files": [],
         "errors": [],
         "warnings": [],
@@ -524,6 +608,8 @@ def main() -> None:
     for filename, (symbol, start) in USDM_TAILS.items():
         jobs.append((filename, False, lambda f=filename, s=symbol, d=start: build_usdm_tail(f, s, d, end)))
     jobs.append(("BTCUSD_BITSTAMP_1m_latest.csv.gz", True, build_bitstamp))
+    for market, filename in NAMES.items():
+        jobs.append((filename, True, lambda m=market: build_linear_perp(m, end)))
     for filename, required, builder in jobs:
         try:
             entry = run_isolated(filename, builder)
