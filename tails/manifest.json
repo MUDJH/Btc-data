@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T15:13:29Z",
+  "generated_at_utc": "2026-12-28T15:18:22.024755+00:00",
   "through_requested_utc_day": "2026-12-27",
   "timestamp_unit": "milliseconds (Binance, Bybit and OKX outputs); source-native seconds in Bitstamp rows",
   "files": [
@@ -11,7 +11,7 @@
       "first_utc": "2026-07-10T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "e73d962a6bbd7b5b040dc8c47b7eb1408eb864bf4f9d740e55e53b27a7e468a1",
+      "sha256": "5e1709f591a250f52cf1d123a87f14187d95caae922c1524458ea52a5df4262f",
       "bytes": 2860171,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -31,7 +31,7 @@
       "first_utc": "2026-07-10T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "81da6b218afe559ad1972c46496b5eb67316f7971e7d9cb1d6e5f8f28b46a8d7",
+      "sha256": "3394f6d4dde2a535e185b27efa51c3c96092b0b236c724cdfb4c11a94fa794f6",
       "bytes": 3675128,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -51,7 +51,7 @@
       "first_utc": "2026-12-14T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "45b5a4f61ada198b98a0f516c898f3b3575037922f1694a498c2f65304ca96da",
+      "sha256": "be91a434348b9ae28e42185c083ca7302f004ac14d98705a59e1e2c5fd7eb36c",
       "bytes": 737023,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -87,7 +87,7 @@
       "volume_base": "BTC",
       "quote_volume": "USDT",
       "timezone": "UTC",
-      "update_status": "updated",
+      "update_status": "verified_local",
       "required_crypto": true,
       "lag_days_against_requested_day": 0
     },
@@ -99,7 +99,7 @@
       "first_utc": "2026-08-05T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "ca8b243b73eac3ec963d0ed8a95ac3a47720cfb65a5bada8f12a0c60c67bdda2",
+      "sha256": "64e4e5f03ef0c65f89241d5df152962783001b433bb8064f3dd8d51b32223ad5",
       "bytes": 11634323,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -119,7 +119,7 @@
       "first_utc": "2026-08-06T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "8f6670f905e09cda7546c6ce4c757cfcdd930758b2cd5fa1eac8254b6115b3f1",
+      "sha256": "7e212fdcb5adecd4af0bb4bd4008fa7b679910b5aacc4a035ae5836bffdf47ec",
       "bytes": 10339151,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -139,7 +139,7 @@
       "first_utc": "2025-01-07T00:01:00.000Z",
       "last_timestamp_ms": 1798428360000,
       "last_utc": "2026-12-28T03:26:00.000Z",
-      "sha256": "222380318b1765a90ac4c2639124609bfb3a690cbed2ee006252bc84970a69e0",
+      "sha256": "3ad2007bd029f6cdd5a5c02d7e6aba24dec1bf6100e33365e68690615cccf029",
       "bytes": 17696033,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -151,7 +151,7 @@
         {
           "file": "BTCUSD_BITSTAMP_1m_latest.parts/part_000.bin",
           "bytes": 700000,
-          "sha256": "5def3ae105272157c3505edd4df241575dae83329b539915ac6e49d1e84b6169"
+          "sha256": "b53c1362438cf78dfa338755149414c09da06185596a040863dbfa1d153cad5f"
         },
         {
           "file": "BTCUSD_BITSTAMP_1m_latest.parts/part_001.bin",
@@ -291,7 +291,7 @@
       "first_utc": "2026-07-10T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "77e07664d94ab8a4c3e8f38c0d26c4705ee5b7615cb70d46f5fdd2d16ec6cf7d",
+      "sha256": "a7704e89898cecb6aeb035a4ec18640a2fafebf0679136ee06a0f6b9b9877932",
       "bytes": 3297046,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -311,7 +311,7 @@
       "first_utc": "2026-07-10T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "1ad36a53465f0fc8fc4d9d376ac1b6624a6eb0338f716d8fb892078119c7794e",
+      "sha256": "381ec4e8a06080cccfb3f1fe195b8898372b20738c198a5c71e9f6413bbe93a2",
       "bytes": 4261926,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -331,7 +331,7 @@
       "first_utc": "2026-07-10T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "a0509c3a5921ef1e63b7636b00a99a858dc04c6a059018c90ac2fe87d689615a",
+      "sha256": "f18e001f5f6c21cfd741a73ffdd7787d07660bc25ee25602b879689ba0dc3469",
       "bytes": 3231696,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -351,7 +351,7 @@
       "first_utc": "2026-07-10T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "0914c0790c7420d4de4d4443cc5584c1cf4a40653a1b0733aa3673fdde199dce",
+      "sha256": "0821c443c4b9283ac98498152f882e4edded25a3104dc8e3828e04b096bfa15b",
       "bytes": 3557890,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -371,7 +371,7 @@
       "first_utc": "2026-10-01T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "157b02d04d16a6e54291edbe18cd686634d994020f99420f6862e0b1f7a8c6d9",
+      "sha256": "2e6fcf4cf093f11fbabd83e9a26fd25057aa490c3b86b8bd4131ada9cb229688",
       "bytes": 4550005,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -391,7 +391,7 @@
       "first_utc": "2026-10-01T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "1b7cbee3c4a1f1d7f89bb2e0ac0df9272de4433cc2b5a637cad85e457146f07d",
+      "sha256": "0eca631e2be5eebae7e47b8ba76955435d66f568f7bfc22a409675ab061f9e77",
       "bytes": 5494228,
       "recent_archives_not_yet_published": [],
       "continuity": {
@@ -411,7 +411,7 @@
       "first_utc": "2026-07-10T00:00:00.000Z",
       "last_timestamp_ms": 1798415940000,
       "last_utc": "2026-12-27T23:59:00.000Z",
-      "sha256": "6cd0d7dca0c72156bb0b0f96c5278125a8f8b92f29872a5b9a6b5949e95642a2",
+      "sha256": "80439adad2c827a0948e070198d8cb8fec8cbddf3f554d1c40e081593ea4dc67",
       "bytes": 3414530,
       "recent_archives_not_yet_published": [],
       "continuity": {
