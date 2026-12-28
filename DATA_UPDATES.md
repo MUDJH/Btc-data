@@ -57,3 +57,7 @@ python -m unittest discover -s tests -p test_market_data_update.py -v
 Updating this repository does not replace files uploaded to ChatGPT projects.
 That separate action must be verified in each project's native file list.
 
+
+## BTC linear perpetuals
+
+OKX BTC-USDT-SWAP updates in GitHub Actions. Bybit BTCUSDT is published from the local PC using the official public API because the hosted runner received HTTP 403. The workflow verifies its checksum and continuity and reports stale days. Both tails use UTC opening milliseconds, closed 1m OHLC, base volume in BTC and quote volume in USDT. The initial overlap starts on 2026-12-14. Use the market-specific file and match timestamps before merging. A missing or stale tail should be checked in the manifest before the backtest.

@@ -608,12 +608,27 @@ def main() -> None:
     for filename, (symbol, start) in USDM_TAILS.items():
         jobs.append((filename, False, lambda f=filename, s=symbol, d=start: build_usdm_tail(f, s, d, end)))
     jobs.append(("BTCUSD_BITSTAMP_1m_latest.csv.gz", True, build_bitstamp))
-    for market, filename in NAMES.items():
-        jobs.append((filename, True, lambda m=market: build_linear_perp(m, end)))
+    if "okx" in NAMES:
+        jobs.append((NAMES["okx"], True, lambda: build_linear_perp("okx", end)))
+    bybit_name = NAMES.get("bybit")
+    if bybit_name:
+        # Bybit restricts the hosted runner. The local publisher provides the
+        # official file and its receipt, both committed together.
+        def checked_bybit():
+            old = previous[bybit_name]
+            path = TAILS / bybit_name
+            header, rows = load_existing(path)
+            require_continuous(rows, bybit_name)
+            entry = manifest_entry(path, rows, "bybit official linear BTC perpetual 1m", [])
+            if header != HEADER or entry["sha256"] != old["sha256"] or entry["rows"] != old["rows"]:
+                raise ValueError("Bybit local publication failed manifest verification")
+            entry.update(symbol="BTCUSDT", volume_base="BTC", quote_volume="USDT", timezone="UTC")
+            return entry
+        jobs.append((bybit_name, True, checked_bybit))
     for filename, required, builder in jobs:
         try:
             entry = run_isolated(filename, builder)
-            entry["update_status"] = "updated"
+            entry["update_status"] = "verified_local" if filename == bybit_name else "updated"
         except Exception as exc:
             error = {"file": filename, "required_crypto": required,
                      "error": f"{type(exc).__name__}: {exc}"}
