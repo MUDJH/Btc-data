@@ -70,13 +70,13 @@
     {
       "file": "BTCUSDT_BYBIT_LINEAR_PERP_1m.csv.gz",
       "source": "bybit official linear BTC perpetual 1m",
-      "rows": 21600,
+      "rows": 23040,
       "first_timestamp_ms": 1797206400000,
       "first_utc": "2026-12-14T00:00:00.000Z",
-      "last_timestamp_ms": 1798502340000,
-      "last_utc": "2026-12-28T23:59:00.000Z",
-      "sha256": "c9a6d15eff4dea50365eb210c88b23a758a48b0eab0ab5ec679ae85a12654191",
-      "bytes": 757144,
+      "last_timestamp_ms": 1798588740000,
+      "last_utc": "2026-12-29T23:59:00.000Z",
+      "sha256": "f2d49e8a617204d2d2afed88dbcbe550a7bf93e223f5208557af32c96f754a71",
+      "bytes": 807101,
       "recent_archives_not_yet_published": [],
       "continuity": {
         "non_1m_transitions": 0,
@@ -87,9 +87,9 @@
       "volume_base": "BTC",
       "quote_volume": "USDT",
       "timezone": "UTC",
-      "update_status": "verified_local",
+      "update_status": "updated",
       "required_crypto": true,
-      "lag_days_against_requested_day": 1
+      "lag_days_against_requested_day": 0
     },
     {
       "file": "BTCUSDT_SPOT_1m.csv.gz",
@@ -444,11 +444,6 @@
     },
     {
       "file": "SPYUSDT_BINANCE_USDM_PERP_1m.csv.gz",
-      "kind": "source_lag",
-      "lag_days": 1
-    },
-    {
-      "file": "BTCUSDT_BYBIT_LINEAR_PERP_1m.csv.gz",
       "kind": "source_lag",
       "lag_days": 1
     }
